@@ -99,7 +99,7 @@ describe('How to Play article route', () => {
 
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
     expect(within(breadcrumb).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
-    expect(within(breadcrumb).getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/wiki#guides')
+    expect(within(breadcrumb).getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/guides')
     const current = within(breadcrumb).getByText('How to Play')
     expect(current).toHaveAttribute('aria-current', 'page')
     expect(current.closest('a')).toBeNull()
@@ -228,7 +228,7 @@ describe('How to Play article route', () => {
       if (resolved.startsWith('/guides/how-to-play/#')) {
         return !document.getElementById(resolved.split('#')[1])
       }
-      return !['/', '/wiki/', '/wiki/#guides', '/guides/how-to-play/'].includes(resolved)
+      return !['/', '/wiki/', '/guides/', '/guides/how-to-play/'].includes(resolved)
     })
     expect(invalid).toEqual([])
   })

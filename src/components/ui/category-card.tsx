@@ -7,7 +7,7 @@ import { MediaFigure } from './media-figure'
 type CategoryCardProps = Readonly<{
   category: Category
   description: string
-  href?: `/#${CategoryKey}` | `/wiki/#${CategoryKey}` | `/wiki/${CategoryKey}/`
+  href?: `/${CategoryKey}/`
   image?: Readonly<{
     alt: string
     src: string

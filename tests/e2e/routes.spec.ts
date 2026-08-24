@@ -1,6 +1,16 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const CONTENT_ROUTES = ['/', '/wiki/', '/guides/how-to-play/'] as const
+const CATEGORY_ROUTES = [
+  ['/guides/', 'featured-guides'],
+  ['/golden-city/', 'golden-city'],
+  ['/population/', 'population'],
+  ['/resources/', 'resources'],
+  ['/buildings/', 'buildings'],
+  ['/trading/', 'trading'],
+  ['/exploration/', 'category-explorer'],
+  ['/updates/', 'latest-updates'],
+] as const
 const DISABLED_LOCALES = ['/zh/', '/ja/', '/de/', '/fr/'] as const
 
 type BrowserErrors = Readonly<{
@@ -18,6 +28,19 @@ function observeBrowserErrors(page: Page): BrowserErrors {
   page.on('pageerror', (error) => pageErrors.push(error.message))
 
   return { consoleErrors, pageErrors }
+}
+
+for (const [route, module] of CATEGORY_ROUTES) {
+  test(`${route} renders its existing homepage section inside the shared shell`, async ({ request }) => {
+    const response = await request.get(route)
+    const html = await response.text()
+
+    expect(response.status()).toBe(200)
+    expect(html).toContain('<header')
+    expect(html).toContain('<main id="main-content"')
+    expect(html).toContain('<footer')
+    expect(html).toContain(`data-module="${module}"`)
+  })
 }
 
 for (const route of CONTENT_ROUTES) {
@@ -130,6 +153,14 @@ test('robots and sitemap expose exactly the production content routes', async ({
   expect(locations).toEqual([
     'http://localhost:3000/',
     'http://localhost:3000/wiki/',
+    'http://localhost:3000/guides/',
+    'http://localhost:3000/golden-city/',
+    'http://localhost:3000/population/',
+    'http://localhost:3000/resources/',
+    'http://localhost:3000/buildings/',
+    'http://localhost:3000/trading/',
+    'http://localhost:3000/exploration/',
+    'http://localhost:3000/updates/',
     'http://localhost:3000/guides/how-to-play/',
   ])
 })

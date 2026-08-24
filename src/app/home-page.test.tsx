@@ -101,8 +101,8 @@ describe('Corsair Cove homepage', () => {
     ])
     expect(actions.map((action) => action.getAttribute('href'))).toEqual([
       '/guides/how-to-play',
-      '/#golden-city',
-      '/#buildings',
+      '/golden-city',
+      '/buildings',
     ])
     expect(within(hero).getAllByTestId('hero-fact')).toHaveLength(3)
     expect(within(hero).getByText('Official Corsair Cove media')).toBeVisible()
@@ -232,7 +232,7 @@ describe('Corsair Cove homepage', () => {
     const externalHrefs = hrefs.filter((href) => href.startsWith('https://'))
     const allowedLocalHrefs = [
       '/guides/how-to-play',
-      ...categories.map((category) => `/#${category.key}`),
+      ...categories.map((category) => `/${category.key}`),
     ]
 
     expect(localHrefs.every((href) => allowedLocalHrefs.includes(href))).toBe(true)

@@ -50,7 +50,7 @@ export function SiteFooter({ articles }: SiteFooterProps) {
           <ul>
             {categories.map((category) => (
               <li key={category.key}>
-                <Link href={`/#${category.key}`}>{category.name}</Link>
+                <Link href={`/${category.key}/`}>{category.name}</Link>
               </li>
             ))}
           </ul>

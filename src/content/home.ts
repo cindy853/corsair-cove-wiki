@@ -110,8 +110,8 @@ const categoryCopy: Record<CategoryKey, Omit<CategoryOverview, 'category'>> = {
 
 export const heroActions = [
   { href: '/guides/how-to-play/', label: 'Start Beginner Guide' },
-  { href: '/#golden-city', label: 'Explore Golden City' },
-  { href: '/#buildings', label: 'Browse Buildings' },
+  { href: '/golden-city/', label: 'Explore Golden City' },
+  { href: '/buildings/', label: 'Browse Buildings' },
 ] as const
 
 export const heroFacts = [

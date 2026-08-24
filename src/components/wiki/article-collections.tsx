@@ -97,7 +97,7 @@ export function ExploreMore() {
             <CategoryCard
               category={category}
               description={description}
-              href={`/wiki/#${category.key}`}
+              href={`/${category.key}/`}
               image={image}
               key={category.key}
             />

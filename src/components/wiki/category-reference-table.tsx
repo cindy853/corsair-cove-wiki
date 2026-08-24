@@ -71,7 +71,7 @@ export function CategoryCardGrid() {
               <CategoryCard
                 category={category}
                 description={description}
-                href={`/wiki/#${category.key}`}
+                href={`/${category.key}/`}
                 image={image}
               />
             </div>

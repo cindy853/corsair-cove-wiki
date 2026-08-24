@@ -89,7 +89,7 @@ export function BreadcrumbListJsonLd({ currentName, currentPath }: BreadcrumbLis
       },
       {
         '@type': 'ListItem',
-        item: new URL('/wiki/#guides', origin).toString(),
+        item: new URL('/guides/', origin).toString(),
         name: 'Guides',
         position: 2,
       },

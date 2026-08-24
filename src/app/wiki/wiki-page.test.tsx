@@ -60,7 +60,12 @@ async function renderWikiPage() {
 function localHrefResolves(href: string): boolean {
   const parsed = new URL(href, 'https://corsair-cove.test/wiki/')
   const canonicalPath = parsed.pathname === '/' ? '/' : `${parsed.pathname.replace(/\/$/, '')}/`
-  const approvedPath = ['/', '/wiki/', '/guides/how-to-play/'].includes(canonicalPath)
+  const approvedPath = [
+    '/',
+    '/wiki/',
+    '/guides/how-to-play/',
+    ...approvedCategoryKeys.map((key) => `/${key}/`),
+  ].includes(canonicalPath)
   if (!approvedPath) return false
   if (!parsed.hash) return true
   return Boolean(document.getElementById(parsed.hash.slice(1)))
@@ -107,6 +112,8 @@ describe('Corsair Cove wiki aggregate', () => {
     expect(within(categoryList).getAllByRole('heading', { level: 3 }).map((heading) => (
       heading.textContent
     ))).toEqual(expectedCategoryNames)
+    expect(within(categoryList).getAllByRole('link').map((link) => link.getAttribute('href')))
+      .toEqual(approvedCategoryKeys.map((key) => `/${key}`))
   })
 
   it('distinguishes the published guide from seven planned category areas', async () => {
@@ -156,18 +163,18 @@ describe('Corsair Cove wiki aggregate', () => {
     expect(within(allArticles).queryByRole('link')).not.toBeInTheDocument()
   })
 
-  it('offers exactly three approved Explore More category anchors', async () => {
+  it('offers exactly three approved Explore More category routes', async () => {
     await renderWikiPage()
 
     const exploreMore = document.querySelector('[data-module="explore-more"]') as HTMLElement
     const links = within(exploreMore).getAllByRole('link')
     expect(links).toHaveLength(3)
 
-    const keys = links.map((link) => new URL(
+    const paths = links.map((link) => new URL(
       link.getAttribute('href')!,
       'https://corsair-cove.test/wiki/',
-    ).hash.slice(1))
-    expect(keys.every((key) => approvedCategoryKeys.includes(key))).toBe(true)
+    ).pathname)
+    expect(paths).toEqual(['/golden-city', '/buildings', '/exploration'])
   })
 
   it('keeps every local link on an approved route or an existing page anchor', async () => {

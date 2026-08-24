@@ -131,7 +131,7 @@ export function MobileNavigation() {
             <nav aria-label="Mobile wiki categories" className="mobile-navigation__links">
               {categories.map((category, index) => (
                 <Link
-                  href={`/#${category.key}`}
+                  href={`/${category.key}/`}
                   key={category.key}
                   onClick={() => closeMenu(false)}
                   ref={index === 0 ? firstLinkRef : undefined}

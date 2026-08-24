@@ -232,17 +232,37 @@ describe('route metadata', () => {
 })
 
 describe('crawl surfaces', () => {
-  it('contains exactly the three approved absolute route URLs without locale paths', async () => {
+  it('contains the aggregate, category, and published article route URLs without locale paths', async () => {
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://wiki.corsair-cove.test/')
     vi.stubEnv('CORSAIR_COVE_SHELL_ARTICLES', JSON.stringify(shellArticleManifest))
     const { default: sitemap } = await import('@/app/sitemap')
     const entries = await sitemap()
 
     expect(entries.map((item) => new URL(item.url).pathname))
-      .toEqual(['/', '/wiki/', '/guides/how-to-play/'])
+      .toEqual([
+        '/',
+        '/wiki/',
+        '/guides/',
+        '/golden-city/',
+        '/population/',
+        '/resources/',
+        '/buildings/',
+        '/trading/',
+        '/exploration/',
+        '/updates/',
+        '/guides/how-to-play/',
+      ])
     expect(entries.map((item) => item.url)).toEqual([
       'https://wiki.corsair-cove.test/',
       'https://wiki.corsair-cove.test/wiki/',
+      'https://wiki.corsair-cove.test/guides/',
+      'https://wiki.corsair-cove.test/golden-city/',
+      'https://wiki.corsair-cove.test/population/',
+      'https://wiki.corsair-cove.test/resources/',
+      'https://wiki.corsair-cove.test/buildings/',
+      'https://wiki.corsair-cove.test/trading/',
+      'https://wiki.corsair-cove.test/exploration/',
+      'https://wiki.corsair-cove.test/updates/',
       'https://wiki.corsair-cove.test/guides/how-to-play/',
     ])
     expect(JSON.stringify(entries)).not.toMatch(/\/(?:zh|ja|de|fr)(?:\/|\")/)
@@ -274,6 +294,14 @@ describe('crawl surfaces', () => {
     expect((await sitemap()).map((item) => new URL(item.url).pathname)).toEqual([
       '/',
       '/wiki/',
+      '/guides/',
+      '/golden-city/',
+      '/population/',
+      '/resources/',
+      '/buildings/',
+      '/trading/',
+      '/exploration/',
+      '/updates/',
       '/guides/how-to-play/',
       '/guides/advanced-settlement/',
     ])
@@ -373,7 +401,7 @@ describe('structured-data fields', () => {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', item: 'https://wiki.corsair-cove.test/', name: 'Home', position: 1 },
-        { '@type': 'ListItem', item: 'https://wiki.corsair-cove.test/wiki/#guides', name: 'Guides', position: 2 },
+        { '@type': 'ListItem', item: 'https://wiki.corsair-cove.test/guides/', name: 'Guides', position: 2 },
         { '@type': 'ListItem', item: 'https://wiki.corsair-cove.test/guides/how-to-play/', name: 'How to Play', position: 3 },
       ],
     })

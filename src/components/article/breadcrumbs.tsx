@@ -9,7 +9,7 @@ export function Breadcrumbs({ currentItem }: BreadcrumbsProps) {
     <nav aria-label="Breadcrumb" className="article-breadcrumbs">
       <ol>
         <li><Link href="/">Home</Link></li>
-        <li><Link href="/wiki/#guides">Guides</Link></li>
+        <li><Link href="/guides/">Guides</Link></li>
         <li><span aria-current="page">{currentItem}</span></li>
       </ol>
     </nav>

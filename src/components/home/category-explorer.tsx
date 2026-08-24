@@ -22,7 +22,7 @@ export function CategoryExplorer() {
               <CategoryCard
                 category={category}
                 description={description}
-                href={`/#${category.key}`}
+                href={`/${category.key}/`}
                 image={image}
               />
             </div>

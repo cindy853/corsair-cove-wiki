@@ -22,7 +22,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Primary wiki categories" className="site-header__navigation">
           {categories.map((category) => (
-            <Link href={`/#${category.key}`} key={category.key}>
+            <Link href={`/${category.key}/`} key={category.key}>
               {category.name}
             </Link>
           ))}

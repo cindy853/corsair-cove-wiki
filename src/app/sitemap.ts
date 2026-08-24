@@ -1,9 +1,14 @@
 import type { MetadataRoute } from 'next'
 
+import { categories } from '@/content/categories'
 import { readShellArticleSummaries } from '@/content/shell-content'
 import { getSiteOrigin } from '@/seo/metadata'
 
-const STATIC_CRAWLABLE_PATHS = ['/', '/wiki/'] as const
+const STATIC_CRAWLABLE_PATHS = [
+  '/',
+  '/wiki/',
+  ...categories.map((category) => `/${category.key}/`),
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteOrigin()

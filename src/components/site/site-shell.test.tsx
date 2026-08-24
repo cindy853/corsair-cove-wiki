@@ -102,7 +102,7 @@ describe('site header', () => {
       expectedCategories,
     )
     expect(within(desktopNavigation).getAllByRole('link').map((link) => link.getAttribute('href')))
-      .toEqual(categories.map((category) => `/#${category.key}`))
+      .toEqual(categories.map((category) => `/${category.key}`))
   })
 
   it('advertises only the inert current locale when no equivalent translation exists', () => {
@@ -132,6 +132,8 @@ describe('mobile navigation', () => {
     const links = within(mobileNavigation).getAllByRole('link')
     const close = within(dialog).getByRole('button', { name: 'Close navigation menu' })
     expect(links.map((link) => link.textContent)).toEqual(expectedCategories)
+    expect(links.map((link) => link.getAttribute('href')))
+      .toEqual(categories.map((category) => `/${category.key}`))
     expect(links[0]).toHaveFocus()
     expect(document.body).toHaveStyle({ overflow: 'hidden' })
     expect(background).toHaveAttribute('inert')
@@ -199,12 +201,15 @@ describe('site footer', () => {
     expect(screen.getByRole('heading', { name: 'Community' })).toBeVisible()
   })
 
-  it('does not link to nonexistent legal, locale, or category routes', () => {
+  it('links categories canonically without exposing nonexistent legal or locale routes', () => {
     render(<SiteFooter articles={[publishedShellGuide]} />)
 
     const forbiddenHrefs = ['/privacy/', '/terms/', '/zh/', '/ja/', '/de/', '/fr/']
     const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
     expect(hrefs).not.toEqual(expect.arrayContaining(forbiddenHrefs))
+    expect(hrefs).toEqual(expect.arrayContaining(
+      categories.map((category) => `/${category.key}`),
+    ))
     for (const category of categories) {
       expect(hrefs).not.toContain(`/wiki/${category.key}/`)
     }
@@ -250,16 +255,16 @@ describe('article cards', () => {
 })
 
 describe('category cards', () => {
-  it('links the whole card to a valid stable anchor without nested links', () => {
+  it('links the whole card to a canonical category route without nested links', () => {
     const { container } = render(
       <CategoryCard
         category={categories[0]}
         description="Begin with dependable settlement guidance."
-        href="/#guides"
+        href="/guides/"
       />,
     )
 
-    expect(screen.getByRole('link', { name: /Guides/i })).toHaveAttribute('href', '/#guides')
+    expect(screen.getByRole('link', { name: /Guides/i })).toHaveAttribute('href', '/guides')
     expect(container.querySelector('a a')).toBeNull()
   })
 
