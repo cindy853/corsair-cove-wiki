@@ -1,6 +1,6 @@
 # Visual baseline notes
 
-These notes are completed from the generated 390 px, 768 px, and 1440 px local acceptance captures plus the single successful 768 px live-reference capture. They assess structural, layout, color-role, surface, and typography alignment; no pixel-parity claim is made.
+These notes are completed from the generated 390 px, 768 px, and 1440 px local acceptance captures plus a transient 768 px live-reference capture used during review. The external capture is intentionally not retained in the repository because it contains third-party game media. These notes assess structural, layout, color-role, surface, and typography alignment; no pixel-parity claim is made.
 
 ## Theme-alignment comparison
 
@@ -28,11 +28,11 @@ The local and reference 768 px captures were inspected side by side after the fi
 
 ## External reference capture
 
-The earlier 2026-08-24 Task 10 attempts at 390×844 failed first with `net::ERR_NETWORK_ACCESS_DENIED at https://grainrotwiki.wiki/` and then with `TimeoutError: Timeout 30000ms exceeded` while waiting for the page load event. During the final fix wave, the one permitted external retry used Playwright 1.62.1 with installed headless Chrome, a 768×1024 viewport, `waitUntil: 'domcontentloaded'`, and a 30-second timeout. It succeeded and wrote `tests/e2e/screenshots/reference-grainrot-768.png` at 768×11996. No second final-wave retry was made.
+The earlier 2026-08-24 Task 10 attempts at 390×844 failed first with `net::ERR_NETWORK_ACCESS_DENIED at https://grainrotwiki.wiki/` and then with `TimeoutError: Timeout 30000ms exceeded` while waiting for the page load event. During the final fix wave, the one permitted external retry used Playwright 1.62.1 with installed headless Chrome, a 768×1024 viewport, `waitUntil: 'domcontentloaded'`, and a 30-second timeout. It succeeded with a 768×11996 transient capture. No second final-wave retry was made, and the third-party image was deleted after comparison rather than shipped with the project.
 
 The live image confirms the relevant high-level patterns: category-led header navigation, a compact editorial hero with multiple direct actions and facts, dense Latest Updates and Featured Guides card groups, a five-step journey, topic-card exploration, structured game-reference sections, FAQ/closing actions, and a grouped sitemap footer. The local 768 px capture preserves those information-architecture patterns, tablet columns, section cadence, compact fact/table families, dark surface hierarchy, orange interaction system, and condensed heading rhythm with its much smaller verified corpus. It does not copy reference prose, assets, game data, branding, monetization patterns, or routes, and no pixel-parity claim is made.
 
 ## 768 px baseline artifacts
 
 - Local: `tests/e2e/screenshots/home-768.png` — 768×9847; generated after fonts and all local images settled, then visually inspected side by side with the reference for the dark surface hierarchy, orange focus/action system, cream text, condensed headings, three Hero actions, Steam snapshot, two-column tablet card rhythm, table containment, and footer grouping.
-- Live reference: `tests/e2e/screenshots/reference-grainrot-768.png` — 768×11996; captured once from the live reference as described above and used only for structural comparison.
+- Live reference: transient 768×11996 capture; used once for structural comparison and deliberately excluded from the repository.
