@@ -6,6 +6,6 @@ test-results/
 .env*
 !.env.example
 .worktrees/
+.superpowers/brainstorm/
 .superpowers/sdd/
 *.tsbuildinfo
-
