@@ -1,0 +1,60 @@
+<style>
+  :root{--navy:#06374f;--navy2:#07526a;--teal:#08b5b2;--gold:#efb74d;--warm:#fffaf0;--ink:#12394a;--line:#d6e2dc}
+  .note{background:#eef7f4;border-left:4px solid var(--teal);padding:11px 14px;margin-bottom:20px;color:#294e5b;font-size:12px}
+  .canvas{background:var(--warm);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 50px #06374f1c;color:var(--ink)}
+  .labelbar{padding:10px 16px;background:#e9f2ef;color:#42626d;font:700 10px/1.2 system-ui;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+  .header{height:72px;background:#062f45;color:white;display:flex;align-items:center;padding:0 30px;gap:22px;border-bottom:1px solid #ffffff22}
+  .logo{width:42px;height:42px;border-radius:50%;object-fit:cover}.brand{font-size:15px;font-weight:850;letter-spacing:.06em;line-height:1}.brand small{display:block;font-size:8px;color:#80ded7;letter-spacing:.2em;margin-top:5px}
+  .nav{display:flex;align-items:center;gap:21px;margin-left:22px;font-size:11px}.nav span:after{content:'⌄';font-size:8px;margin-left:5px;color:#7fd4d0}.nav .home:after,.nav .en:after{content:''}.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:10px}.steam{border:1px solid #ffffff55;padding:8px 11px;border-radius:4px}.en{background:#0b5369;padding:8px 11px;border-radius:4px}
+  .hero{min-height:510px;position:relative;color:white;background:linear-gradient(90deg,#032d45f7 0%,#06384ed9 42%,#0756708f 67%,#06384ea8 100%),radial-gradient(circle at 78% 22%,#ffd987 0 7%,transparent 8%),linear-gradient(160deg,#0b6d7d 0 43%,#12a6a2 44% 57%,#e9c66e 58% 63%,#0a4d5e 64%);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.8fr);gap:44px;align-items:center;padding:50px 46px 95px}
+  .hero:after{content:'CORSAIR COVE PANORAMIC BAY BACKGROUND';position:absolute;right:28px;top:24px;font-size:8px;letter-spacing:.16em;color:#ffffff82}
+  .hero-copy{max-width:650px}.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7fe1d9}.hero h1{font-size:66px;line-height:.9;margin:16px 0 20px;letter-spacing:-.04em}.hero h1 span{display:block;color:var(--gold);font-size:56px}.hero p{font-size:15px;line-height:1.7;color:#d7ece8;max-width:590px}.actions{display:flex;gap:10px;margin-top:25px}.btn{padding:12px 17px;border-radius:5px;font-size:11px;font-weight:800}.primary{background:var(--gold);color:var(--navy)}.ghost{border:1px solid #ffffff70;color:white}
+  .stats-inline{display:flex;gap:25px;margin-top:25px;font-size:10px;color:#c7ddda}.stats-inline b{color:white;font-size:14px;display:block}
+  .trailer-wrap{align-self:center}.trailer{background:#061f2c;border:1px solid #ffffff42;border-radius:6px;overflow:hidden;box-shadow:0 22px 48px #00182280;transform:translateY(6px)}.video{aspect-ratio:16/9;min-height:210px;display:grid;place-items:center;background:linear-gradient(#032e4094,#032e40cf),radial-gradient(circle at 50% 48%,#f6c45c 0 8%,transparent 9%),linear-gradient(145deg,#0e7180,#0b3d50);position:relative}.play{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:22px;padding-left:3px}.video-tag{position:absolute;left:13px;top:12px;font-size:8px;letter-spacing:.15em}.video-caption{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px}.video-caption b{font-size:12px}.external{color:#7fe1d9}
+  .info-strip{position:absolute;left:46px;right:46px;bottom:0;transform:translateY(50%);background:#fff;color:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 12px 35px #03253533;border:1px solid var(--line);border-radius:4px;z-index:2}.datum{padding:17px 20px;border-right:1px solid var(--line);font-size:10px;color:#637983}.datum:last-child{border:0}.datum b{font-size:12px;color:var(--navy);display:block;margin-top:5px}
+  .below{padding:76px 36px 44px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.num{font-size:9px;letter-spacing:.17em;color:#a37821}.below h2{margin:5px 0 0;color:var(--navy);font-size:25px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cardx{background:white;border:1px solid var(--line);padding:16px;border-radius:5px;min-height:100px}.cardx b{display:block;color:var(--navy);margin:7px 0;font-size:13px}.cardx span{font-size:10px;color:#68808a}.icon{color:var(--teal);font-size:9px;letter-spacing:.12em}
+  .map{background:#f0f5ef;padding:35px 36px;display:grid;grid-template-columns:1fr 1.7fr;gap:28px}.map-copy h2{font-size:26px;color:var(--navy);margin:6px 0}.map-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.map-item{background:white;border-left:3px solid var(--teal);padding:12px;font-size:11px}.map-item b{color:var(--navy)}
+  .footer{background:#052d42;color:#b6d2d0;padding:30px 36px;display:grid;grid-template-columns:1.7fr repeat(3,1fr);font-size:10px}.footer b{color:white}
+  .approve{margin-top:18px;border:2px solid var(--gold);background:#fffaf0;border-radius:12px;padding:15px;cursor:pointer}.approve h3{margin:0;color:var(--navy)}
+  @media(max-width:900px){.nav{display:none}.hero{grid-template-columns:1fr;padding:42px 24px 120px}.hero h1{font-size:48px}.trailer{max-width:600px}.info-strip{left:24px;right:24px;grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.map{grid-template-columns:1fr}.footer{grid-template-columns:1fr 1fr}.header{padding:0 20px}}
+</style>
+<h2>Homepage wireframe v2 — reference-layout correction</h2>
+<p class="subtitle">Only identity and content tokens change. Navigation density, large background Hero, left/right balance, trailer placement, Hero height, and bottom information strip follow the reference structure.</p>
+<div class="note"><b>Wireframe asset rule:</b> the bay scene is a labeled placeholder until an approved original panoramic image exists. The approved Corsair Cove emblem is used unchanged.</div>
+<div class="canvas">
+  <div class="labelbar"><span>Homepage / · Desktop 1440 reference</span><span>Header 72 · Hero 510 · floating info strip</span></div>
+  <header class="header">
+    <img class="logo" src="/files/public/android-chrome-192x192.png" alt="Corsair Cove logo">
+    <div class="brand">CORSAIR COVE<small>WIKI</small></div>
+    <nav class="nav"><span class="home">Home</span><span>Game Info</span><span>Guides</span><span>Buildings</span><span>Resources</span><span>Community</span></nav>
+    <div class="nav-right"><span class="en">EN</span><span class="steam">Official game page ↗</span></div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Independent, evidence-led player reference</div>
+      <h1>CORSAIR COVE <span>WIKI</span></h1>
+      <p>Original, source-conscious guides for exploring the cove, growing a settlement, managing resources, and understanding confirmed game systems.</p>
+      <div class="actions"><span class="btn primary">Learn how to play</span><span class="btn ghost">Browse the wiki</span></div>
+      <div class="stats-inline"><div><b>3</b>verified starter pages</div><div><b>8</b>topic groups</div><div><b>EN</b>launch language</div></div>
+    </div>
+    <div class="trailer-wrap">
+      <div class="trailer">
+        <div class="video"><span class="video-tag">OFFICIAL TRAILER</span><span class="play">▶</span></div>
+        <div class="video-caption"><div><b>Corsair Cove Official Trailer</b><br><span>Embedded from the verified official source</span></div><span class="external">Watch ↗</span></div>
+      </div>
+    </div>
+    <div class="info-strip">
+      <div class="datum">RELEASE STATUS<b>Official details pending</b></div>
+      <div class="datum">PLATFORM<b>Confirmed sources only</b></div>
+      <div class="datum">MODE<b>Official details pending</b></div>
+      <div class="datum">DEVELOPER<b>Official attribution</b></div>
+    </div>
+  </section>
+  <section class="below">
+    <div class="section-head"><div><div class="num">01 / ROUTE</div><h2>What do you need right now?</h2></div><span class="subtitle">Direct answers before broad categories</span></div>
+    <div class="cards"><div class="cardx"><span class="icon">01 · START</span><b>I just arrived</b><span>Beginner guide and first priorities</span></div><div class="cardx"><span class="icon">02 · EXPLORE</span><b>I am looking for Golden City</b><span>Verified location knowledge</span></div><div class="cardx"><span class="icon">03 · BUILD</span><b>I need a building</b><span>Unlock information as confirmed</span></div><div class="cardx"><span class="icon">04 · RESOURCE</span><b>I need a material</b><span>Source-led resource pages</span></div></div>
+  </section>
+  <section class="map"><div class="map-copy"><div class="num">02 / COMPLETE INDEX</div><h2>Browse the Corsair Cove Wiki</h2><p class="subtitle">The same numbered section rhythm continues below the Hero.</p></div><div class="map-list"><div class="map-item"><b>01 · Guides</b><br>Beginner and how-to pages</div><div class="map-item"><b>02 · Golden City</b><br>Locations and exploration</div><div class="map-item"><b>03 · Population</b><br>Drifters and fetchers</div><div class="map-item"><b>04 · Resources</b><br>Confirmed acquisition details</div></div></section>
+  <footer class="footer"><b>CORSAIR COVE WIKI</b><span>Explore<br>Wiki · Guides</span><span>About<br>Editorial policy</span><span>Site<br>Privacy · Disclaimer</span></footer>
+</div>
+<div class="approve" data-choice="approve-homepage-v2" onclick="toggleSelect(this)"><h3>Approve Homepage wireframe v2</h3><p>Lock this Header + large background Hero + left copy + right trailer + floating information strip composition before moving to /wiki/.</p></div>

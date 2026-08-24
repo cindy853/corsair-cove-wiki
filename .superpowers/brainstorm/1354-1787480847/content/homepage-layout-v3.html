@@ -1,0 +1,50 @@
+<style>
+  :root{--navy:#052d42;--teal:#12b9b3;--gold:#efb84d;--warm:#fffaf0;--line:#d9e3de}
+  .frame{background:var(--warm);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 18px 45px #052d4220;color:#153a4a}
+  .measure{height:26px;background:#eaf2ef;color:#547078;padding:0 15px;display:flex;align-items:center;justify-content:space-between;font:700 9px/1 system-ui;letter-spacing:.13em;text-transform:uppercase}
+  .header{height:68px;background:#052b3f;color:#fff;display:flex;align-items:center;padding:0 24px;gap:18px;border-bottom:1px solid #ffffff24;white-space:nowrap}
+  .logo{width:39px;height:39px;border-radius:50%;object-fit:cover}.brand{font-size:13px;font-weight:850;letter-spacing:.05em}.brand small{font-size:8px;color:#7edbd5;display:block;letter-spacing:.18em;margin-top:4px}
+  .nav{display:flex;align-items:center;gap:17px;font-size:10px}.nav span{cursor:default}.tools{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:9px}.square{height:31px;min-width:31px;border:1px solid #ffffff38;border-radius:3px;display:grid;place-items:center;padding:0 9px}.playgame{height:33px;padding:0 13px;border-radius:3px;background:var(--gold);color:var(--navy);font-weight:850;display:grid;place-items:center}
+  .hero{height:540px;position:relative;color:white;background-image:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.68) 38%,rgba(0,0,0,.34) 62%,rgba(0,0,0,.60) 100%),linear-gradient(0deg,rgba(3,28,41,.64),rgba(3,28,41,.06) 45%),url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1368140/library_hero.jpg');background-size:cover;background-position:center;display:grid;grid-template-columns:55% 45%;align-items:center}
+  .hero-copy{padding:0 22px 34px 48px;max-width:670px}.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#89ded8}.hero h1{font-size:56px;line-height:1;margin:14px 0 18px;letter-spacing:-.04em;white-space:nowrap}.hero p{font-size:14px;line-height:1.72;color:#e0e6e4;max-width:600px}.actions{display:flex;gap:10px;margin-top:24px}.btn{padding:12px 16px;border-radius:3px;font-size:10px;font-weight:800}.primary{background:var(--gold);color:var(--navy)}.secondary{background:#0b777a;color:#fff;border:1px solid #2ed1ca}
+  .trailer-col{padding:0 44px 26px 14px}.trailer{background:#071d28;border:1px solid #ffffff46;border-radius:4px;overflow:hidden;box-shadow:0 22px 55px #0009}.screen{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.54)),url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1368140/header.jpg');background-size:cover;background-position:center}.play{width:55px;height:55px;border-radius:50%;background:#f2b94cdd;color:#062f42;display:grid;place-items:center;font-size:20px;padding-left:3px}.official{position:absolute;left:12px;top:11px;background:#061f2dbd;padding:6px 8px;font-size:8px;letter-spacing:.13em}.caption{padding:13px 14px;color:#c9dcda;font-size:9px;display:flex;justify-content:space-between}.caption b{color:#fff;font-size:11px;display:block;margin-bottom:3px}.watch{color:#74d7d0}
+  .info{position:absolute;left:48px;right:48px;bottom:0;transform:translateY(50%);background:white;color:#264654;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);box-shadow:0 13px 34px #00172242;z-index:2}.cell{padding:16px 19px;border-right:1px solid var(--line);font-size:9px;letter-spacing:.06em;color:#71858d}.cell:last-child{border:0}.cell b{display:block;color:#0a3a51;font-size:12px;letter-spacing:0;margin-top:5px}
+  .below{padding:72px 38px 35px}.section-title{font-size:9px;letter-spacing:.16em;color:#9a7626}.below h2{font-size:24px;color:#08394f;margin:7px 0 16px}.routes{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.route{background:white;border:1px solid var(--line);padding:14px;min-height:80px}.route strong{display:block;color:#07394f;font-size:12px;margin-bottom:5px}.route span{font-size:9px;color:#6d8189}.footer{background:#052b3f;color:#b8d0cd;padding:24px 36px;display:grid;grid-template-columns:1.7fr repeat(3,1fr);font-size:9px}.footer b{color:white}
+  .asset-note{padding:10px 14px;background:#fff4d6;color:#785d1e;font-size:10px;border-left:4px solid var(--gold);margin-bottom:16px}.approve{margin-top:17px;border:2px solid var(--gold);background:#fffaf0;border-radius:10px;padding:14px;cursor:pointer}.approve h3{margin:0;color:var(--navy)}
+  @media(max-width:950px){.nav{display:none}.hero{height:auto;min-height:620px;grid-template-columns:1fr;padding:45px 0 125px}.hero-copy{padding:0 25px}.hero h1{font-size:43px;white-space:normal}.trailer-col{padding:20px 25px 0}.info{left:25px;right:25px;grid-template-columns:1fr 1fr}.routes{grid-template-columns:1fr 1fr}.brand{min-width:125px}}
+</style>
+<h2>Homepage wireframe v3 — Corsair Cove version of the reference Hero</h2>
+<p class="subtitle">The composition is held fixed: dense navigation, full-bleed game-world image, dark gradient mask, left copy, right trailer, and the information strip crossing the Hero boundary.</p>
+<div class="asset-note">Visual-review asset: the background and trailer thumbnail load from Corsair Cove's official Steam media CDN. Implementation will only retain assets that are approved for the finished site.</div>
+<div class="frame">
+  <div class="measure"><span>Desktop homepage /</span><span>Header 68px · Hero 540px · 55/45 split</span></div>
+  <header class="header">
+    <img class="logo" src="/files/public/android-chrome-192x192.png" alt="Corsair Cove Wiki logo">
+    <div class="brand">CORSAIR COVE<small>WIKI</small></div>
+    <nav class="nav"><span>Home</span><span>Wiki</span><span>Guides</span><span>Maps</span><span>Items</span><span>Resources</span><span>Community</span></nav>
+    <div class="tools"><span class="square">⌕ Search</span><span class="square">EN⌄</span><span class="playgame">Play Game ↗</span></div>
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Independent, evidence-led player reference</div>
+      <h1>Corsair Cove Wiki</h1>
+      <p>A practical guide to building a pirate haven, managing production, exploring the high seas, and finding confirmed answers without filling the unknowns with speculation.</p>
+      <div class="actions"><span class="btn primary">Learn how to play</span><span class="btn secondary">Browse the wiki</span></div>
+    </div>
+    <div class="trailer-col">
+      <div class="trailer">
+        <div class="screen"><span class="official">OFFICIAL TRAILER</span><span class="play">▶</span></div>
+        <div class="caption"><div><b>Corsair Cove Official Trailer</b>Official gameplay overview</div><span class="watch">Watch ↗</span></div>
+      </div>
+    </div>
+    <div class="info">
+      <div class="cell">RELEASED<b>July 31, 2026</b></div>
+      <div class="cell">PLATFORM<b>Windows PC</b></div>
+      <div class="cell">MODE<b>Single-player</b></div>
+      <div class="cell">DEVELOPER<b>Limbic Entertainment</b></div>
+    </div>
+  </section>
+  <section class="below"><div class="section-title">01 / ROUTE</div><h2>What do you need right now?</h2><div class="routes"><div class="route"><strong>I just started</strong><span>Beginner guide and first priorities</span></div><div class="route"><strong>I am exploring</strong><span>Locations, maps, and known routes</span></div><div class="route"><strong>I need a resource</strong><span>Confirmed acquisition information</span></div><div class="route"><strong>I am planning a build</strong><span>Buildings and production topics</span></div></div></section>
+  <footer class="footer"><b>CORSAIR COVE WIKI</b><span>Explore<br>Wiki · Guides</span><span>Community<br>Resources</span><span>Site<br>Privacy · Disclaimer</span></footer>
+</div>
+<div class="approve" data-choice="approve-homepage-v3" onclick="toggleSelect(this)"><h3>Approve Homepage wireframe v3</h3><p>Lock this exact Header and Hero composition before moving to the Wiki index.</p></div>
