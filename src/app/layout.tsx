@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
@@ -11,6 +12,14 @@ import './globals.css'
 type RootLayoutProps = Readonly<{
   children: ReactNode
 }>
+
+type ProductionGoogleAnalyticsProps = Readonly<{
+  environment: string | undefined
+}>
+
+export function ProductionGoogleAnalytics({ environment }: ProductionGoogleAnalyticsProps) {
+  return environment === 'production' ? <GoogleAnalytics gaId="G-OVNL635ENB" /> : null
+}
 
 export const metadata: Metadata = {
   manifest: '/site.webmanifest',
@@ -31,6 +40,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter articles={publishedArticles} />
       </body>
+      <ProductionGoogleAnalytics environment={process.env.NODE_ENV} />
     </html>
   )
 }
