@@ -9,6 +9,7 @@ export default function GuidesPage() {
 
   return (
     <div className="home-page">
+      <h1 className="visually-hidden">Guides</h1>
       <FeaturedGuidesSection article={featuredGuide} />
     </div>
   )

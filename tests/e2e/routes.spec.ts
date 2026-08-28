@@ -31,15 +31,17 @@ function observeBrowserErrors(page: Page): BrowserErrors {
 }
 
 for (const [route, module] of CATEGORY_ROUTES) {
-  test(`${route} renders its existing homepage section inside the shared shell`, async ({ request }) => {
-    const response = await request.get(route)
-    const html = await response.text()
+  test(`${route} renders one hidden page heading and its existing homepage section`, async ({ page }) => {
+    const response = await page.goto(route)
 
-    expect(response.status()).toBe(200)
-    expect(html).toContain('<header')
-    expect(html).toContain('<main id="main-content"')
-    expect(html).toContain('<footer')
-    expect(html).toContain(`data-module="${module}"`)
+    expect(response?.status()).toBe(200)
+    await expect(page.getByRole('banner')).toBeVisible()
+    await expect(page.locator('main#main-content')).toBeVisible()
+    await expect(page.getByRole('contentinfo')).toBeVisible()
+    await expect(page.locator(`[data-module="${module}"]`)).toHaveCount(1)
+    const pageHeading = page.getByRole('heading', { level: 1 })
+    await expect(pageHeading).toHaveCount(1)
+    await expect(pageHeading).toHaveClass(/visually-hidden/)
   })
 }
 
