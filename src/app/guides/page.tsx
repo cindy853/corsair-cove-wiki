@@ -8,9 +8,11 @@ export default function GuidesPage() {
   )) ?? publishedArticles.find((article) => article.category === 'guides')
 
   return (
-    <div className="home-page">
+    <>
       <h1 className="visually-hidden">Guides</h1>
-      <FeaturedGuidesSection article={featuredGuide} />
-    </div>
+      <div className="home-page">
+        <FeaturedGuidesSection article={featuredGuide} />
+      </div>
+    </>
   )
 }
