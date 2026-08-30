@@ -2,6 +2,7 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import { SiteAdSlot } from '@/components/ads/site-ad-slot'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { readShellArticleSummaries } from '@/content/shell-content'
@@ -46,7 +47,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
           Skip to main content
         </a>
         <SiteHeader />
+        <SiteAdSlot environment={process.env.NODE_ENV} placement="top" />
         <main id="main-content" tabIndex={-1}>{children}</main>
+        <SiteAdSlot environment={process.env.NODE_ENV} placement="bottom" />
         <SiteFooter articles={publishedArticles} />
       </body>
       <ProductionGoogleAnalytics environment={process.env.NODE_ENV} />

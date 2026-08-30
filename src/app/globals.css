@@ -1799,3 +1799,30 @@ a:hover {
     height: 100%;
   }
 }
+
+.site-ad-slot {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.site-ad-slot[data-ad-active='true'] {
+  padding-block: var(--space-4);
+}
+
+.site-ad-slot__frame {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.site-ad-slot__frame iframe {
+  max-width: 100%;
+}

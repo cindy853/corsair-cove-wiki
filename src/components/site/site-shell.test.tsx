@@ -300,10 +300,19 @@ describe('root shell', () => {
     document.close()
 
     const bodyChildren = Array.from(document.body.children)
-    expect(bodyChildren.map((element) => element.tagName)).toEqual(['A', 'HEADER', 'MAIN', 'FOOTER'])
+    expect(bodyChildren.map((element) => element.tagName)).toEqual([
+      'A',
+      'HEADER',
+      'ASIDE',
+      'MAIN',
+      'ASIDE',
+      'FOOTER',
+    ])
     expect(bodyChildren[0]).toHaveAttribute('href', '#main-content')
-    expect(bodyChildren[2]).toHaveAttribute('id', 'main-content')
-    expect(bodyChildren[2]).toHaveTextContent('Article body')
+    expect(bodyChildren[2]).toHaveAttribute('data-ad-placement', 'top')
+    expect(bodyChildren[3]).toHaveAttribute('id', 'main-content')
+    expect(bodyChildren[3]).toHaveTextContent('Article body')
+    expect(bodyChildren[4]).toHaveAttribute('data-ad-placement', 'bottom')
   })
 
   it('hydrates the server-rendered shell without recoverable errors', async () => {
