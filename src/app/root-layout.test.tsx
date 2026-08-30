@@ -29,7 +29,7 @@ describe('RootLayout', () => {
     const developmentAnalytics = ProductionGoogleAnalytics({ environment: 'development' })
 
     expect(productionAnalytics).not.toBeNull()
-    expect(productionAnalytics?.props).toMatchObject({ gaId: 'G-OVNL635ENB' })
+    expect(productionAnalytics?.props).toMatchObject({ gaId: 'G-VP33TTKRD3' })
     expect(developmentAnalytics).toBeNull()
   })
 })

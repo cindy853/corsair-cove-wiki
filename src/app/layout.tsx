@@ -19,7 +19,7 @@ type ProductionGoogleAnalyticsProps = Readonly<{
 }>
 
 export function ProductionGoogleAnalytics({ environment }: ProductionGoogleAnalyticsProps) {
-  return environment === 'production' ? <GoogleAnalytics gaId="G-OVNL635ENB" /> : null
+  return environment === 'production' ? <GoogleAnalytics gaId="G-VP33TTKRD3" /> : null
 }
 
 export const metadata: Metadata = {
