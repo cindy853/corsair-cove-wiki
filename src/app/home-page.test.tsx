@@ -48,15 +48,47 @@ const expectedJourney = [
 
 const expectedImageSources = [
   '/images/hero/official-youtube-trailer.jpg',
+  '/images/hero/steam-header.jpg',
   '/images/hero/steam-page-background.png',
   '/images/screenshots/steam-screenshot-01.jpg',
   '/images/screenshots/steam-screenshot-02.jpg',
+  '/images/screenshots/steam-screenshot-03.jpg',
+  '/images/screenshots/steam-screenshot-04.jpg',
   '/images/screenshots/steam-screenshot-05.jpg',
   '/images/screenshots/steam-screenshot-06.jpg',
+  '/images/screenshots/steam-screenshot-07.jpg',
+  '/images/screenshots/steam-screenshot-08.jpg',
   '/images/screenshots/steam-screenshot-09.jpg',
   '/images/screenshots/steam-screenshot-10.jpg',
 ]
 
+const expectedPreviewMedia = [
+  {
+    alt: 'Military Fortress connected to a working Corsair Cove settlement network',
+    module: 'buildings',
+    src: '/images/screenshots/steam-screenshot-03.jpg',
+  },
+  {
+    alt: 'Corsair Cove pirates overlooking their tropical island settlement',
+    module: 'population',
+    src: '/images/hero/steam-header.jpg',
+  },
+  {
+    alt: 'Corsair Cove captain and Trade Pier interface beside a docked ship',
+    module: 'trading',
+    src: '/images/screenshots/steam-screenshot-08.jpg',
+  },
+  {
+    alt: 'Livestock and connected settlement structures in Corsair Cove',
+    module: 'resources',
+    src: '/images/screenshots/steam-screenshot-04.jpg',
+  },
+  {
+    alt: 'Gold-themed island event and reward choices in the Seven Seas',
+    module: 'golden-city',
+    src: '/images/screenshots/steam-screenshot-07.jpg',
+  },
+] as const
 function localImageSource(image: HTMLElement): string {
   const renderedSource = image.getAttribute('src')
   if (!renderedSource) throw new Error('Rendered homepage image is missing src.')
@@ -188,6 +220,18 @@ describe('Corsair Cove homepage', () => {
     expect(images.map(localImageSource).sort()).toEqual(expectedImageSources)
   })
 
+  it('adds one content-matched official image to each shared structured preview', async () => {
+    await renderHomePage()
+
+    for (const expected of expectedPreviewMedia) {
+      const module = document.querySelector(`[data-module="${expected.module}"]`) as HTMLElement
+      const images = within(module).getAllByRole('img')
+
+      expect(images).toHaveLength(1)
+      expect(images[0]).toHaveAccessibleName(expected.alt)
+      expect(localImageSource(images[0])).toBe(expected.src)
+    }
+  })
   it('loads only the fill-mode hero eagerly and keeps every below-fold image lazy', async () => {
     await renderHomePage()
 

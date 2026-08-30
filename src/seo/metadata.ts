@@ -21,24 +21,24 @@ function canonicalLocalPath(value: string): CanonicalLocalPath {
 }
 
 export const homeSeoInput: PageSeoInput = {
-  description: 'A practical reference for building a connected pirate haven, balancing its people and production, and preparing ships for the Seven Seas.',
+  description: 'The main Corsair Cove Wiki hub for practical game guides covering buildings, population, resources, trading, exploration, and the Golden City.',
   image: {
     alt: 'A pirate haven built across a tropical cove with cliffs and waterfalls',
     url: '/images/hero/steam-page-background.png',
   },
   path: '/',
-  title: 'Corsair Cove Wiki | Pirate Haven Guides',
+  title: 'Corsair Cove Wiki — Guides, Buildings & Exploration',
   type: 'website',
 }
 
 export const wikiSeoInput: PageSeoInput = {
-  description: 'A focused reference for building a connected pirate haven, managing people and production, and preparing dependable voyages across the Seven Seas.',
+  description: 'Browse the Corsair Cove Wiki index of guide articles and game-system categories, including buildings, population, resources, trading, and exploration.',
   image: {
     alt: 'A pirate haven built across a tropical cove with cliffs and waterfalls',
     url: '/images/hero/steam-page-background.png',
   },
   path: '/wiki/',
-  title: 'Corsair Cove Wiki: Guides and Game Systems',
+  title: 'Wiki Index — Corsair Cove Guides & Game Systems',
   type: 'website',
 }
 

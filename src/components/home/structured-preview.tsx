@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge'
+import { MediaFigure } from '@/components/ui/media-figure'
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table'
 import {
   buildingRows,
@@ -6,8 +7,25 @@ import {
   populationRows,
   resourceRows,
   tradingRows,
+  structuredPreviewMedia,
   type PreviewRow,
+  type SizedHomeMedia,
 } from '@/content/home'
+
+
+function PreviewMedia({ media }: Readonly<{ media: SizedHomeMedia }>) {
+  return (
+    <div className="home-preview-media">
+      <MediaFigure
+        alt={media.alt}
+        height={media.height}
+        sizes={media.sizes}
+        src={media.src}
+        width={media.width}
+      />
+    </div>
+  )
+}
 
 const columns: DataTableColumn<PreviewRow>[] = [
   { id: 'name', header: 'Subject', accessor: (row) => row.name },
@@ -22,6 +40,7 @@ export function BuildingsPreview() {
           <p className="home-eyebrow">Buildings preview</p>
           <h2>Five checks before a building can keep working</h2>
           <p>Trace the operating chain before adding more production or another route.</p>
+          <PreviewMedia media={structuredPreviewMedia.buildings} />
         </div>
         <DataTable caption="Building operation checks" columns={columns} rows={buildingRows} />
       </div>
@@ -42,6 +61,7 @@ export function PopulationPreview() {
           <p className="home-eyebrow">Population preview</p>
           <h2>Three measures, three different questions</h2>
           <p>Do not treat empty housing, total population, and free workers as one number.</p>
+          <PreviewMedia media={structuredPreviewMedia.population} />
         </div>
         <div className="home-entity-grid">
           {populationRows.map((row) => (
@@ -64,6 +84,7 @@ export function TradingPreview() {
           <p className="home-eyebrow">Trading preview</p>
           <h2>Trading Post and Trade Pier are different systems</h2>
           <p>One sells stored resources for Coins; the other supports ships.</p>
+          <PreviewMedia media={structuredPreviewMedia.trading} />
         </div>
         <DataTable caption="Trading system comparison" columns={columns} rows={tradingRows} />
       </div>
@@ -84,6 +105,7 @@ export function ResourcesPreview() {
           <p className="home-eyebrow">Resources preview</p>
           <h2>Read every stockpile by its role in the chain</h2>
           <p>Visible island inventory does not replace the routes and storage that deliver an input.</p>
+          <PreviewMedia media={structuredPreviewMedia.resources} />
         </div>
         <DataTable caption="Resource roles" columns={columns} rows={resourceRows} />
       </div>
@@ -107,6 +129,7 @@ export function GoldenCityPreview() {
             Official Seven Seas material identifies the Golden City as a Ring 3 region. No single
             universal route, ship, Crew minimum, or entry cost is asserted here.
           </p>
+          <PreviewMedia media={structuredPreviewMedia['golden-city']} />
           <Badge tone="warning">Verified preparation only</Badge>
         </div>
         <ol className="home-checklist">

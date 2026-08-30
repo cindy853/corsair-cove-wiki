@@ -167,6 +167,47 @@ export const officialMedia: OfficialTrailerMedia = {
   watchUrl: `https://www.youtube.com/watch?v=${officialTrailerVideoId}`,
 }
 
+
+export const structuredPreviewMedia = {
+  buildings: {
+    alt: 'Military Fortress connected to a working Corsair Cove settlement network',
+    height: 1080,
+    sizes: '(min-width: 64rem) 28rem, 100vw',
+    src: '/images/screenshots/steam-screenshot-03.jpg',
+    width: 1920,
+  },
+  population: {
+    alt: 'Corsair Cove pirates overlooking their tropical island settlement',
+    height: 215,
+    sizes: '(min-width: 64rem) 28rem, 100vw',
+    src: '/images/hero/steam-header.jpg',
+    width: 460,
+  },
+  trading: {
+    alt: 'Corsair Cove captain and Trade Pier interface beside a docked ship',
+    height: 1080,
+    sizes: '(min-width: 64rem) 28rem, 100vw',
+    src: '/images/screenshots/steam-screenshot-08.jpg',
+    width: 1920,
+  },
+  resources: {
+    alt: 'Livestock and connected settlement structures in Corsair Cove',
+    height: 1080,
+    sizes: '(min-width: 64rem) 28rem, 100vw',
+    src: '/images/screenshots/steam-screenshot-04.jpg',
+    width: 1920,
+  },
+  'golden-city': {
+    alt: 'Gold-themed island event and reward choices in the Seven Seas',
+    height: 1080,
+    sizes: '(min-width: 64rem) 28rem, 100vw',
+    src: '/images/screenshots/steam-screenshot-07.jpg',
+    width: 1920,
+  },
+} as const satisfies Record<
+  'buildings' | 'population' | 'trading' | 'resources' | 'golden-city',
+  SizedHomeMedia
+>
 export const journeySteps: readonly JourneyStep[] = [
   {
     title: 'Beginner Guide',

@@ -10,8 +10,8 @@ import HomePage from '@/app/page'
 import { getPublishedArticles } from '@/content/load-content'
 import { renderWithApp } from '@/test/render'
 
-const homeDescription = 'A practical reference for building a connected pirate haven, balancing its people and production, and preparing ships for the Seven Seas.'
-const wikiDescription = 'A focused reference for building a connected pirate haven, managing people and production, and preparing dependable voyages across the Seven Seas.'
+const homeDescription = 'The main Corsair Cove Wiki hub for practical game guides covering buildings, population, resources, trading, exploration, and the Golden City.'
+const wikiDescription = 'Browse the Corsair Cove Wiki index of guide articles and game-system categories, including buildings, population, resources, trading, and exploration.'
 const shellArticleManifest = [{
   category: 'guides',
   draft: false,
@@ -162,14 +162,14 @@ describe('route metadata', () => {
       description: homeDescription,
       image: '/images/hero/steam-page-background.png',
       path: '/',
-      title: 'Corsair Cove Wiki | Pirate Haven Guides',
+      title: 'Corsair Cove Wiki — Guides, Buildings & Exploration',
       type: 'website',
     })
     expectMetadataValues(wikiMetadata, {
       description: wikiDescription,
       image: '/images/hero/steam-page-background.png',
       path: '/wiki/',
-      title: 'Corsair Cove Wiki: Guides and Game Systems',
+      title: 'Wiki Index — Corsair Cove Guides & Game Systems',
       type: 'website',
     })
   })
@@ -317,7 +317,7 @@ describe('crawl surfaces', () => {
     expect(metadata.manifest).toBe('/site.webmanifest')
     expect(manifest).toMatchObject({
       background_color: '#12100b',
-      description: homeDescription,
+      description: 'A practical reference for building a connected pirate haven, balancing its people and production, and preparing ships for the Seven Seas.',
       display: 'standalone',
       lang: 'en',
       name: 'Corsair Cove Wiki',
@@ -358,7 +358,10 @@ describe('structured-data fields', () => {
       url: 'https://wiki.corsair-cove.test/',
     })
     expect(value.name).toBe(screen.getByRole('heading', { level: 1 }).textContent)
-    expect(value.description).toBe(screen.getByTestId('hero-deck').textContent)
+    expect(screen.getByTestId('hero-deck')).toHaveTextContent(
+      'A practical reference for building a connected pirate haven, balancing its people and production, and preparing ships for the Seven Seas.',
+    )
+    expect(value.description).toBe(homeDescription)
     expect(value).not.toHaveProperty('alternateName')
     expect(JSON.stringify(value.publisher)).not.toMatch(/developer|official/i)
   })
